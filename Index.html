@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SK GAMING HUB | Play Think Win</title>
+<meta name="description" content="Welcome to SK Gaming Hub. Play exciting free browser games including Magic Memory Match.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:#080817;color:white;
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:20px 7%;display:flex;
+  justify-content:space-between;align-items:center;
+  background:#101025;position:sticky;top:0;z-index:5;
+}
+.logo{font-size:23px;font-weight:bold;color:#a78bfa}
+nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{
+  text-align:center;padding:85px 20px 65px;
+  background:radial-gradient(circle at top,#35206a,#080817 65%);
+}
+.hero h1{font-size:clamp(38px,8vw,65px);margin-bottom:15px}
+.hero h1 span{color:#a78bfa}
+.hero p{color:#c4c4d8;font-size:17px}
+.btn{
+  display:inline-block;margin-top:28px;padding:14px 27px;
+  border-radius:30px;background:#793cf5;
+  color:white;text-decoration:none;font-weight:bold;
+}
+section{padding:55px 7%}
+.heading{text-align:center;font-size:30px;margin-bottom:30px}
+.game{
+  max-width:850px;margin:auto;background:#17172e;
+  border:1px solid #38345d;border-radius:18px;
+  overflow:hidden;
+}
+.game-info{padding:25px}
+.game-info h3{font-size:24px;margin-bottom:10px}
+.game-info p{color:#c4c4d8;line-height:1.6}
+.game-frame{
+  width:100%;height:550px;border:0;
+  background:#fff;display:block;
+}
+.play-link{
+  display:inline-block;margin-top:18px;
+  background:#06b6d4;color:#080817;
+  padding:12px 23px;border-radius:25px;
+  font-weight:bold;text-decoration:none;
+}
+.about{text-align:center;color:#c4c4d8;line-height:1.8}
+footer{
+  background:#101025;padding:25px;text-align:center;
+  color:#aaa;font-size:13px;
+}
+@media(max-width:600px){
+  header{padding:16px 4%;flex-wrap:wrap;gap:12px}
+  nav a{margin-left:9px;font-size:12px}
+  section{padding:40px 5%}
+  .game-frame{height:450px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🎮 SK GAMING HUB</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#games">Games</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <h1>WELCOME TO <span>SK GAMING HUB</span></h1>
+  <p>Play • Think • Win</p>
+  <p>Your destination for exciting browser games!</p>
+  <a href="#games" class="btn">EXPLORE GAMES 🎮</a>
+</div>
+
+<section id="games">
+  <h2 class="heading">🔥 OUR GAMES</h2>
+
+  <div class="game">
+    <iframe
+      class="game-frame"
+      src="https://sikender85.github.io/Magic-memory-match/"
+      title="Magic Memory Match Game"
+      loading="lazy"
+      allow="fullscreen">
+    </iframe>
+
+    <div class="game-info">
+      <h3>🧠 Magic Memory Match</h3>
+      <p>
+        Test your memory, match the cards and
+        challenge yourself in this exciting puzzle game.
+      </p>
+      <a class="play-link"
+      href="https://sikender85.github.io/Magic-memory-match/"
+      target="_blank" rel="noopener">
+        PLAY FULL GAME →
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="heading">ABOUT SK GAMING HUB</h2>
+  <p class="about">
+    SK Gaming Hub is an independent gaming project
+    created to bring fun and exciting browser games
+    to everyone. More games are coming soon!
+  </p>
+</section>
+
+<footer>
+  © 2026 SK GAMING HUB. All Rights Reserved.
+  <p style="margin-top:8px">Made with ❤️ by SK Gaming Hub</p>
+</footer>
+
+</body>
+  </html>
+      
