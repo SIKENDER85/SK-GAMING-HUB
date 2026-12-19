@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080817">
+  <title>Player Login | SK GAMING HUB</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html">🎮 SK <span>GAMING HUB</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainNav">☰ Menu</button>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="games.html">Games</a><a href="categories.html">Categories</a><a href="leaderboard.html">Leaderboard</a><a href="feedback.html">Feedback</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="login.html">Login</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="section container">
+    <div class="section-head">
+      <h1>Player Login</h1>
+      <p>Sign in to your SK GAMING HUB player account.</p>
+    </div>
+    <div class="panel">
+      <div id="authStatus" class="notice" role="status" aria-live="polite">Checking sign-in status…</div>
+      <div id="signedOutPanel">
+        <button class="btn" id="googleSignIn" type="button">Continue with Google</button>
+        <p class="small">Or use your email address:</p>
+        <form id="emailSignInForm">
+          <div class="field">
+            <label for="email">Email</label>
+            <input class="input" id="email" type="email" autocomplete="email" required placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input class="input" id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters">
+          </div>
+          <button class="btn" type="submit">Sign in</button>
+          <button class="btn" id="createAccount" type="button">Create account</button>
+        </form>
+      </div>
+      <div id="signedInPanel" hidden>
+        <h2>Welcome, <span id="playerName">Player</span>!</h2>
+        <p id="playerEmail" class="small"></p>
+        <button class="btn" id="signOut" type="button">Log out</button>
+      </div>
+      <p id="authMessage" class="small" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <p>© <span data-year></span> SK GAMING HUB. All rights reserved.</p>
+  <p>Play • Think • Win</p>
+  <div class="footer-links"><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="admin.html">Admin</a></div>
+</footer>
+<script src="common.js"></script>
+<script src="features.js"></script>
+<script type="module">
+  import {
+    auth, googleProvider, signInWithPopup, signInWithEmailAndPassword,
+    createUserWithEmailAndPassword, signOut, onAuthStateChanged
+  } from "./firebase.js";
+
+  const statusBox = document.getElementById("authStatus");
+  const message = document.getElementById("authMessage");
+  const signedOutPanel = document.getElementById("signedOutPanel");
+  const signedInPanel = document.getElementById("signedInPanel");
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
+
+  function showMessage(text) { message.textContent = text; }
+  function friendlyError(error) {
+    const messages = {
+      "auth/unauthorized-domain": "This website domain is not authorized in Firebase Authentication settings.",
+      "auth/popup-closed-by-user": "Google sign-in was closed before finishing.",
+      "auth/popup-blocked": "The browser blocked the sign-in popup. Allow popups and try again.",
+      "auth/invalid-credential": "Email or password is incorrect.",
+      "auth/email-already-in-use": "An account already exists with this email. Try signing in.",
+      "auth/weak-password": "Choose a stronger password with at least 6 characters.",
+      "auth/invalid-email": "Please enter a valid email address.",
+      "auth/network-request-failed": "Network problem. Check your internet connection and try again."
+    };
+    return messages[error.code] || error.message || "Something went wrong. Please try again.";
+  }
+
+  document.getElementById("googleSignIn").addEventListener("click", async () => {
+    showMessage("Opening Google sign-in…");
+    try { await signInWithPopup(auth, googleProvider); showMessage("Google sign-in successful."); }
+    catch (error) { showMessage(friendlyError(error)); }
+  });
+
+  document.getElementById("emailSignInForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    showMessage("Signing in…");
+    try {
+      await signInWithEmailAndPassword(auth, emailInput.value.trim(), passwordInput.value);
+      showMessage("Sign-in successful.");
+    } catch (error) { showMessage(friendlyError(error)); }
+  });
+
+  document.getElementById("createAccount").addEventListener("click", async () => {
+    showMessage("Creating account…");
+    try {
+      await createUserWithEmailAndPassword(auth, emailInput.value.trim(), passwordInput.value);
+      showMessage("Account created successfully.");
+    } catch (error) { showMessage(friendlyError(error)); }
+  });
+
+  document.getElementById("signOut").addEventListener("click", async () => {
+    try { await signOut(auth); showMessage("You have logged out."); }
+    catch (error) { showMessage(friendlyError(error)); }
+  });
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      statusBox.textContent = "You are signed in.";
+      signedOutPanel.hidden = true;
+      signedInPanel.hidden = false;
+      document.getElementById("playerName").textContent = user.displayName || "Player";
+      document.getElementById("playerEmail").textContent = user.email || "";
+    } else {
+      statusBox.textContent = "You are not signed in.";
+      signedOutPanel.hidden = false;
+      signedInPanel.hidden = true;
+    }
+  });
+</script>
+</body>
+</html>
