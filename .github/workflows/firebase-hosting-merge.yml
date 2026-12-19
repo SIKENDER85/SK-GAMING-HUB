@@ -9,8 +9,12 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
+      
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
+
 
       - name: Deploy to Firebase Hosting
         uses: FirebaseExtended/action-hosting-deploy@v0
